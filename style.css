@@ -155,11 +155,21 @@ fieldset.project-card.active-build.is-focused {
 }
 
 .id-name {
-  margin: 0 0 0.4rem;
-  font-family: var(--mono);
-  font-size: 1.45rem;
+  margin: 0 0 0.45rem;
+  font-family: "Chakra Petch", var(--mono);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.id-num {
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.02rem 0.34rem;
+  line-height: 1.15;
 }
 
 .id-bio {
