@@ -503,7 +503,7 @@ fieldset.project-card.active-build.is-focused {
   color: var(--muted);
 }
 
-/* Media & Video */ */
+/* Media & Video */
  .video-slot {
   margin: 0.85rem 0 1rem;
   aspect-ratio: 16 / 9;
