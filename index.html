@@ -148,8 +148,8 @@
             <div class="spec-cell"><span>STACK</span><strong>Zero-Dep C++ / CUDA</strong></div>
           </div>
           <ul class="bullets">
-            <li>Custom CUDA C++ matrix and attention kernels written directly around a 4 GB VRAM ceiling without external ML frameworks.</li>
-            <li>Direct host-to-device memory management and raw tensor buffers in C++ to keep runtime overhead predictable.</li>
+            <li>Implemented progressive CUDA C++ SGEMM kernels from naive (53.4 GFLOP/s) through coalesced and bank-conflict-padded 32x32 shared-memory tiled to 1D register-tiled (1615.3 GFLOP/s, 40.7% of cuBLAS at N=2048, 56 registers, 0 B spills, <code>max_abs_err &lt; 1e-3</code> vs cuBLAS).</li>
+            <li>Benchmarked a single-threaded C++ CPU cache-blocking matmul baseline on i5-11400H at 28.88 GFLOP/s (30.2x over naive with <code>B=128</code> and <code>__restrict__</code>) alongside direct host-to-device memory management without external ML frameworks.</li>
           </ul>
           <div class="tags">
             <span>CUDA C++</span><span>C++</span><span>sm_86</span><span>Linux</span>
@@ -183,7 +183,7 @@
           <legend>[BUILD 04 // UNREAL ENGINE 5]</legend>
           <div class="p-head">
             <h2>third-person-shooter</h2>
-            <span class="status-pill">UE5 // TPS</span>
+            <a class="src-btn" href="https://youtu.be/PTASZo1GEGY" target="_blank" rel="noopener">DEMO -&gt;</a>
           </div>
           <p class="p-summary">
             Personal third-person shooter project built in Unreal Engine 5 focusing on fluid locomotion, combat mechanics, and enemy AI.
@@ -210,7 +210,7 @@
           -->
 
           <ul class="bullets">
-            <li>Implemented custom weapon handling, hitscan and projectile logic, and a parkour movement system integrated with Advanced Locomotion System (ALSv4).</li>
+            <li>Implemented weapon handling, hitscan/projectile logic, FPS/TPS camera switching, parkour locomotion (ALSv4), and a flyable armed helicopter controller.</li>
             <li>Built enemy AI using UE5 Behavior Trees and Blackboards for cover, spatial awareness, and combat reaction loops.</li>
           </ul>
           <div class="tags">
@@ -248,10 +248,10 @@
           <legend>[EXPERIENCE // WORK]</legend>
           <div class="log-list">
             <div class="log-entry">
-              <span class="log-date">2026 - PRESENT</span>
+              <span class="log-date">AUG 2026 - PRESENT</span>
               <div>
-                <strong>Unreal Engine Intern (Unpaid, University)</strong>
-                <p>Building interactive 3D and VR projects for the university in Unreal Engine 5, including virtual campus tours and guided environments.</p>
+                <strong>Unreal Engine Intern</strong>
+                <p>Building interactive 3D and VR applications in Unreal Engine 5, including virtual campus tours and spatial environments.</p>
               </div>
             </div>
             <div class="log-entry">
@@ -299,7 +299,7 @@
             <span class="log-date">NATIVE / EDGE</span>
             <div>
               <strong>DeskAI Server &amp; Connected Devices</strong>
-              <p>Runs the Go backend for DeskAI directly on the host alongside custom UDP/LAN services for ESP32 and Raspberry Pi devices, plus hands-on Linux server hosting on AWS.</p>
+              <p>Runs the Go backend for DeskAI directly on the host alongside custom UDP/LAN services for ESP32 devices, plus hands-on Linux server hosting on AWS.</p>
             </div>
           </div>
         </div>
