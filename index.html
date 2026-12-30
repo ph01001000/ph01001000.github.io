@@ -101,10 +101,7 @@
           <legend>[BUILD 01 // NETWORKED SYSTEMS]</legend>
           <div class="p-head">
             <h2><a href="https://github.com/ph01001000/deskai_server" target="_blank" rel="noopener">desk_ai</a></h2>
-            <div class="p-actions">
-              <a class="demo-btn" href="https://youtu.be/ghQzQYN0vA4" target="_blank" rel="noopener">VIDEO -&gt;</a>
-              <a class="src-btn" href="https://github.com/ph01001000/deskai_server" target="_blank" rel="noopener">SOURCE -&gt;</a>
-            </div>
+            <a class="src-btn" href="https://github.com/ph01001000/deskai_server" target="_blank" rel="noopener">SOURCE -&gt;</a>
           </div>
           <p class="p-summary">
             Networked ESP32 voice companion and concurrent Go server streaming real-time audio over a custom 9-byte binary UDP protocol.
@@ -120,13 +117,11 @@
             <li>Dual-core C/C++ ESP32 firmware: one core handles Wi-Fi and the INMP441 mic, while the other drives 24 kHz playback through a MAX98357A amp via a 32 KB ring buffer alongside a 0.96" OLED display.</li>
           </ul>
 
-          <!-- Strip EXIF first: ffmpeg -i raw.jpg -map_metadata -1 assets/deskai.webp -->
-          <!--
-          <figure class="media-box">
-            <img src="assets/deskai.webp" alt="desk_ai ESP32 hardware build" loading="lazy" />
-            <figcaption>ESP32-WROOM CLIENT // INMP441 + MAX98357A + 0.96" OLED</figcaption>
-          </figure>
-          -->
+          <div class="video-wrap">
+            <video controls preload="metadata" playsinline poster="assets/deskai-poster.webp">
+              <source src="assets/deskai-demo.mp4" type="video/mp4" />
+            </video>
+          </div>
 
           <div class="tags">
             <span>Go</span><span>C/C++</span><span>UDP</span><span>FreeRTOS</span><span>ESP32</span>
