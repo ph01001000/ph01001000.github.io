@@ -10,7 +10,8 @@
   --accent-dim: rgba(255, 30, 56, 0.14);
   --active: #00e676;
   --active-dim: rgba(0, 230, 118, 0.12);
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  --display: "Chakra Petch", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -40,7 +41,7 @@ a {
 
 code {
   font-family: var(--mono);
-  font-size: 0.85em;
+  font-size: 0.84em;
   color: var(--text);
   background: var(--recess);
   border: 1px solid var(--border);
@@ -49,7 +50,7 @@ code {
 
 kbd {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 700;
   padding: 0.06rem 0.28rem;
   border: 1px solid var(--border);
@@ -90,10 +91,10 @@ fieldset.box {
 
 fieldset.box legend {
   padding: 0 0.45rem;
-  font-family: var(--mono);
-  font-size: 0.71rem;
+  font-family: var(--display);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--accent);
 }
 
@@ -133,8 +134,8 @@ fieldset.project-card.active-build.is-focused {
 
 .id-name {
   margin: 0 0 0.45rem;
-  font-family: "Chakra Petch", var(--mono);
-  font-size: 1.6rem;
+  font-family: var(--display);
+  font-size: 1.65rem;
   letter-spacing: 0.06em;
   font-weight: 700;
   display: inline-flex;
@@ -151,7 +152,7 @@ fieldset.project-card.active-build.is-focused {
 
 .id-bio {
   margin: 0;
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 
@@ -161,7 +162,7 @@ fieldset.project-card.active-build.is-focused {
   flex-direction: column;
   gap: 0.28rem;
   font-family: var(--mono);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
 }
 
 .jump-nav a {
@@ -190,7 +191,7 @@ fieldset.project-card.active-build.is-focused {
   flex-direction: column;
   gap: 0.42rem;
   font-family: var(--mono);
-  font-size: 0.71rem;
+  font-size: 0.7rem;
 }
 
 .plain-links a {
@@ -212,10 +213,11 @@ fieldset.project-card.active-build.is-focused {
 .copy-btn {
   flex-shrink: 0;
   cursor: pointer;
-  font-family: var(--mono);
-  font-size: 0.61rem;
+  font-family: var(--display);
+  font-size: 0.66rem;
   font-weight: 700;
-  padding: 0.16rem 0.38rem;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.4rem;
   background: var(--recess);
   color: var(--muted);
   border: 1px solid var(--border);
@@ -240,10 +242,10 @@ fieldset.project-card.active-build.is-focused {
   align-items: center;
   gap: 0.4rem;
   padding: 0.64rem 0.45rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   border: 1px solid var(--border);
   background: var(--pane);
   transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
@@ -301,11 +303,14 @@ fieldset.project-card.active-build.is-focused {
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   color: var(--muted);
 }
 
 .topbar strong {
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   color: var(--text);
 }
 
@@ -331,7 +336,7 @@ fieldset.project-card.active-build.is-focused {
   border: 1px solid var(--border);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 600;
   transition: border-color 0.12s ease, color 0.12s ease;
 }
@@ -352,10 +357,10 @@ fieldset.project-card.active-build.is-focused {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--accent);
 }
 
@@ -368,6 +373,8 @@ fieldset.project-card.active-build.is-focused {
 
 .sec-count {
   order: 2;
+  font-family: var(--mono);
+  font-size: 0.7rem;
   color: var(--muted);
   font-weight: 600;
 }
@@ -391,7 +398,9 @@ fieldset.project-card.active-build.is-focused {
 .p-head h2 {
   margin: 0;
   font-family: var(--mono);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .p-head h2 a:hover {
@@ -409,15 +418,20 @@ fieldset.project-card.active-build.is-focused {
   gap: 0.45rem;
 }
 
-.src-btn {
-  font-family: var(--mono);
-  font-size: 0.74rem;
+.src-btn,
+.demo-btn {
+  font-family: var(--display);
+  font-size: 0.79rem;
   font-weight: 700;
-  padding: 0.18rem 0.55rem;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.6rem;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.src-btn {
   color: var(--accent);
   border: 1px solid var(--accent);
   background: var(--accent-dim);
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
 .src-btn:hover {
@@ -436,6 +450,18 @@ fieldset.project-card.active-build.is-focused {
   background: var(--active);
   border-color: var(--hover-border);
   color: #040405;
+}
+
+.demo-btn {
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--recess);
+}
+
+.demo-btn:hover {
+  border-color: var(--hover-border);
+  background: var(--text);
+  color: var(--bg);
 }
 
 .p-summary {
@@ -462,12 +488,16 @@ fieldset.project-card.active-build.is-focused {
 
 .spec-cell span {
   display: block;
-  font-size: 0.64rem;
+  font-family: var(--display);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
 .spec-cell strong {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -493,7 +523,7 @@ fieldset.project-card.active-build.is-focused {
   padding-top: 0.75rem;
   border-top: 1px dashed var(--border);
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
 }
 
 .tags span {
@@ -552,7 +582,7 @@ fieldset.project-card.active-build.is-focused {
 .stack-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: 0.87rem;
 }
 
 .stack-table tr + tr {
@@ -568,10 +598,10 @@ fieldset.project-card.active-build.is-focused {
 
 .stack-table th {
   width: 155px;
-  font-family: var(--mono);
-  font-size: 0.73rem;
+  font-family: var(--display);
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--text);
   padding-right: 1rem;
 }
@@ -617,14 +647,16 @@ fieldset.project-card.active-build.is-focused {
 
 .log-date {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
+  font-weight: 600;
   color: var(--accent);
-  padding-top: 0.1rem;
+  padding-top: 0.12rem;
 }
 
 .log-entry strong,
 .edu-row strong {
   display: block;
+  font-weight: 600;
   color: var(--text);
   margin-bottom: 0.15rem;
 }
@@ -650,16 +682,17 @@ fieldset.project-card.active-build.is-focused {
 
 .interest-cell strong {
   display: block;
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.06em;
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--text);
   margin-bottom: 0.3rem;
 }
 
 .interest-cell p {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 

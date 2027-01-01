@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://ph01001000.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23040405'/%3E%3Crect width='32' height='32' fill='none' stroke='%23252228' stroke-width='2'/%3E%3Crect x='0' y='0' width='4' height='32' fill='%23ff1e38'/%3E%3Ctext x='18' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%23f3f3f5'%3E01%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="frame">
@@ -29,7 +29,7 @@
         </p>
       </fieldset>
 
-       <fieldset class="box">
+      <fieldset class="box">
         <legend>[1: ABOUT]</legend>
         <p class="id-bio">
           I like computers. Linux enthusiast, into systems engineering, and always curious about how networks and low-level software actually work. Interested in high-performance computing and concurrent systems.
@@ -96,6 +96,7 @@
           <span>[PROJECTS]</span>
           <span class="sec-count">04 BUILDS</span>
         </div>
+
         <!-- 01. desk_ai -->
         <fieldset class="box project-card">
           <legend>[BUILD 01 // NETWORKED SYSTEMS]</legend>
@@ -180,24 +181,28 @@
         <fieldset class="box project-card">
           <legend>[BUILD 04 // UNREAL ENGINE 5]</legend>
           <div class="p-head">
-            <h2>third-person-shooter</h2>
-            <a class="src-btn" href="https://youtu.be/PTASZo1GEGY" target="_blank" rel="noopener">DEMO -&gt;</a>
+            <h2>
+              <a href="https://github.com/ph01001000/doom-5-sandbox" target="_blank" rel="noopener">third-person-shooter</a>
+            </h2>
+            <div class="p-actions">
+              <a class="demo-btn" href="https://youtu.be/PTASZo1GEGY" target="_blank" rel="noopener">VIDEO -&gt;</a>
+              <a class="src-btn" href="https://github.com/ph01001000/doom-5-sandbox/releases" target="_blank" rel="noopener">WIN64 BUILD [1.9 GB] -&gt;</a>
+            </div>
           </div>
           <p class="p-summary">
             Personal third-person shooter project built in Unreal Engine 5 focusing on fluid locomotion, combat mechanics, and enemy AI.
           </p>
 
           <div class="video-wrap">
-           <iframe
+            <iframe
               src="https://www.youtube-nocookie.com/embed/PTASZo1GEGY?rel=0"
               title="UE5 Third-Person Shooter Gameplay Demo"
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
-          </iframe>
+            </iframe>
           </div>
-         
 
           <!-- Optional screenshots (strip EXIF first) -->
           <!--
@@ -338,7 +343,6 @@
 
   <!-- KEYBOARD SHORTCUTS (K = DOWN, J = UP, CLICK BLANK = CLEAR) -->
   <script>
-    
     (function () {
       const cards = Array.from(document.querySelectorAll(".project-card"));
       const focusStatus = document.getElementById("focus-status");
@@ -404,7 +408,7 @@
 
       document.querySelectorAll(".jump-nav a, .topbar-keys a").forEach(function (a) {
         a.addEventListener("click", clearFocus);
-        });
+      });
 
       // Click anywhere blank clears the keyboard selection
       document.addEventListener("click", function (e) {
