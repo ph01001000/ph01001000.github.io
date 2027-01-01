@@ -130,6 +130,7 @@
         </fieldset>
 
         <!-- 02. cuda_inference_engine (ACTIVE / GREEN) -->
+        <!-- 02. cuda_inference_engine (ACTIVE / GREEN) -->
         <fieldset class="box project-card active-build">
           <legend>[BUILD 02 // ACTIVE - IN PROGRESS]</legend>
           <div class="p-head">
@@ -144,14 +145,15 @@
           <div class="spec-row">
             <div class="spec-cell"><span>TARGET</span><strong>RTX 2050 (sm_86)</strong></div>
             <div class="spec-cell"><span>CONSTRAINT</span><strong>4 GB VRAM</strong></div>
-            <div class="spec-cell"><span>STACK</span><strong>Zero-Dep C++ / CUDA</strong></div>
+            <div class="spec-cell"><span>SGEMM PEAK</span><strong>96.5% cuBLAS (3780 GF/s)</strong></div>
           </div>
           <ul class="bullets">
-            <li>Implemented progressive CUDA C++ SGEMM kernels from naive (53.4 GFLOP/s) through coalesced and bank-conflict-padded 32x32 shared-memory tiled to 1D register-tiled (1615.3 GFLOP/s, 40.7% of cuBLAS at N=2048, 56 registers, 0 B spills, <code>max_abs_err &lt; 1e-3</code> vs cuBLAS).</li>
+            <li>Implemented progressive CUDA C++ SGEMM kernels from naive (53.4 GFLOP/s) through 2D register blocktiling (<code>128x128x8</code>, <code>TM=TN=8</code>, 3222.08 GFLOP/s) to <code>float4</code> vectorized <code>LDG.128</code>/<code>STG.128</code> with transposed <code>+4</code>-padded shared memory (<code>As[8][132]</code>, 127 regs, 0 B spills), hitting 3780.44 GFLOP/s at <code>N=2048</code> (95.28% of cuBLAS, ~70x over naive) and 3759.07 GFLOP/s at <code>N=4096</code> (96.52% of cuBLAS, <code>max_abs_err = 1.72e-5</code> at <code>N=1000</code>).</li>
+            <li>Profiled with Nsight Compute (<code>ncu</code>): halving occupancy (66.15% to 32.95%) cut <code>Stall MIO</code> from 7.20 to 0.45 and lifted <code>SM Busy</code> from 39.71% to 61.36%, while <code>+4</code> shared-memory padding eliminated 2.10M <code>STS.32</code> bank conflicts and <code>float4</code> loads cut excessive global wavefronts 7x.</li>
             <li>Benchmarked a single-threaded C++ CPU cache-blocking matmul baseline on i5-11400H at 28.88 GFLOP/s (30.2x over naive with <code>B=128</code> and <code>__restrict__</code>) alongside direct host-to-device memory management without external ML frameworks.</li>
           </ul>
           <div class="tags">
-            <span>CUDA C++</span><span>C++</span><span>sm_86</span><span>Linux</span>
+            <span>CUDA C++</span><span>C++</span><span>sm_86</span><span>Nsight Compute</span><span>Linux</span>
           </div>
         </fieldset>
 
